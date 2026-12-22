@@ -473,13 +473,13 @@
       }
     }
 
-    // far drizzle, fine rain, and a few drops close by: how many, shortest, longest, width, strength, speed, how much the scroll moves them
+    // far drizzle, fine rain, and a few drops close by: how many, shortest, longest, width, strength, speed, how much of the scroll's drift they take
     var RAIN = [[1.15, 9, 34, 0.55, 0.3, 560, 0.35], [0.42, 22, 78, 0.75, 0.42, 940, 0.7], [0.085, 60, 170, 1.05, 0.5, 1500, 1.15]];
     function rain(k) {
       var q = RAIN[k], u = use("rain"), n = Math.round(Math.min(900, (vw * vh) / 1296 * q[0] * (vw < 700 ? 1.25 : 1)) * (st.thin || 1));
       over();
       gl.uniform4f(u.uKind, q[1], q[2], q[3] + (dpr < 1.5 ? 0.25 : 0), q[4]);
-      gl.uniform4f(u.uMove, st.fall * q[5], st.wind, st.sy * q[6], 1 + st.gust * 0.5);
+      gl.uniform4f(u.uMove, st.fall * q[5], st.wind, st.drift * q[6], 1);
       gl.uniform1f(u.uSeed, k * 7.3);
       gl.uniform4fv(u.uDry, st.dry);
       gl.uniform1f(u.uUp, st.up);

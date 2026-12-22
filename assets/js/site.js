@@ -298,7 +298,7 @@
   else brook.classList.add("run");
 
   /* --- the camera --- */
-  var sy = window.scrollY, shown = -1, dirty = true, gust = 0, last = 0, painted = 0, edgesAt = -99, edges = [], heldAt = -1;
+  var sy = window.scrollY, shown = -1, dirty = true, drift = 0, last = 0, painted = 0, edgesAt = -99, edges = [], heldAt = -1;
   function camAt(y) {
     var c;
     if (still && y < down) {
@@ -357,10 +357,11 @@
   }
 
   /* --- the weather --- */
+  var DRIFT = 200; // pixels a second
   var wind = -0.21, blow = 0, fall = 0, up = still ? 1 : 0, sySeen = sy, lean = { x: 0, y: 0, tx: 0, ty: 0 }, rnd = LR.rng(8);
   var pointer = null;
   function state(now, dt) {
-    var t = still ? 40 : now / 1000, s = { t: t, now: now, dt: dt, still: still, sy: sy, scrolled: sy - sySeen, cam: cam, up: up, gust: still || paused ? 0 : Math.min(2.2, Math.abs(gust) / 2600), wind: wind, fall: fall, edges: edges, thin: budget < 3e6 ? 0.6 : 1 };
+    var t = still ? 40 : now / 1000, s = { t: t, now: now, dt: dt, still: still, sy: sy, scrolled: sy - sySeen, cam: cam, up: up, drift: drift, wind: wind, fall: fall, edges: edges, thin: budget < 3e6 ? 0.6 : 1 };
     sySeen = sy;
     var crest = cam.ay + (S.CREST - cam.y) * cam.s;
     s.land = crest + 340 * cam.s > 0;
@@ -453,7 +454,9 @@
     // and past the valley the picture must not lag behind the page.
     sy = still || Math.abs(target - sy) > vh * 1.5 || (target >= down && sy >= down) ? target : sy + (target - sy) * (1 - Math.exp(-dt * 10));
     if (Math.abs(target - sy) < 0.3) sy = target;
-    gust += ((sy - before) / dt - gust) * Math.min(1, dt * 7);
+    // The rain falls through the page, not with it: scrolling carries it along
+    // a little, never faster than this, or it would shoot past.
+    drift += DRIFT * dt * Math.tanh((sy - before) / dt / (DRIFT * 4));
     var k = Math.min(1, air * 3.5);
     lean.x += (lean.tx - lean.x) * k; lean.y += (lean.ty - lean.y) * k;
     blow *= Math.exp(-air * 0.9);
