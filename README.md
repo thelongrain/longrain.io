@@ -11,6 +11,7 @@ assets/js/world.js       paints it in WebGL: rain, mist, water
 assets/js/site.js        joins the page to the picture: scrolling, menu, films
 assets/js/bird.js        Arin's hummingbird
 assets/js/village.js     the village, packed from assets/img/village.svg
+assets/js/page.js        the phone menu of legal.html
 assets/css/site.css      the layout
 assets/css/type.css      Figtree, packed from assets/fonts
 assets/css/still.css     what changes without JavaScript
@@ -21,6 +22,11 @@ llms.txt                 who we are and what we make, for AI assistants
 .well-known/security.txt  how to report a security problem
 CNAME, .nojekyll         for GitHub Pages
 ```
+
+The village in `legal.html` (`village-tall` and `harbour`, in `assets/img`) is
+the one of the front page as `world.js` paints it, without the rain: two
+pictures of the canvas, in AVIF and in WebP. If the village changes, they have
+to be taken again.
 
 After changing `village.svg` or the typeface, pack them again:
 
