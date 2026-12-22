@@ -1,0 +1,7 @@
+/* without scripts: the words, the products and the village, on the night */
+.world,.lockup,.cue,.wet,.streams{display:none}
+.s-hero,.s-slopes,.s-valley,.product{min-height:0;height:auto;padding-top:12vh;padding-bottom:12vh}
+.products,.village-art{z-index:auto}
+.more{padding:4vh 0 14vh}
+.village-art img{display:block;width:100%;height:auto}
+@media (max-width:760px){.village-art img{width:206vw;max-width:none;margin-left:-50vw}}

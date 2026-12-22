@@ -1,0 +1,37 @@
+# longrain.io
+
+The home page of [Long Rain](https://longrain.io/), an independent software
+lab. One static page: no framework, no build step, nothing fetched from
+elsewhere. Open `index.html` and it works.
+
+```
+index.html               the page: every word of it is here
+assets/js/scene.js       the landscape, as shapes
+assets/js/world.js       paints it in WebGL: rain, mist, water
+assets/js/site.js        joins the page to the picture: scrolling, menu, films
+assets/js/bird.js        Arin's hummingbird
+assets/js/village.js     the village, packed from assets/img/village.svg
+assets/css/site.css      the layout
+assets/css/type.css      Figtree, packed from assets/fonts
+assets/css/still.css     what changes without JavaScript
+404.html                 what any other address shows
+robots.txt, sitemap.xml  for search engines
+llms.txt                 who we are and what we make, for AI assistants
+CNAME, .nojekyll         for GitHub Pages
+```
+
+After changing `village.svg` or the typeface, pack them again:
+
+```sh
+bun tools/pack.mjs
+```
+
+To look at one thing at a time, add to the address: `?nointro` skips the
+entrance, `?flat` paints without WebGL, `?hud` shows the position and the
+frames per second, `?y=1200` starts there.
+
+The facts about each product are in three places: on the page, in the JSON-LD
+in its head, and in `llms.txt`. Change them together.
+
+The typeface is [Figtree](https://github.com/erikdkennedy/figtree), under the
+SIL Open Font License (`assets/fonts/OFL-Figtree.txt`).

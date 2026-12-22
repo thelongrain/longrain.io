@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Rain, the software lab behind Arin and LongPass</title>
+<meta name="description" content="We make Arin, a native macOS editor for working with coding agents, and LongPass, secrets for people and machines. Independent and security-first.">
+<meta name="theme-color" content="#040e1d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://longrain.io/">
+<!-- how the link looks when it is shared -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Long Rain">
+<meta property="og:url" content="https://longrain.io/">
+<meta property="og:title" content="Long Rain, the software lab behind Arin and LongPass">
+<meta property="og:description" content="Simple by nature. Secure by design. We build tools for everyday problems, often starting with our own.">
+<meta property="og:image" content="https://longrain.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LONG RAIN over misty blue mountains and dark firs in the rain">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/type.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<!-- The first visit has an entrance. After that, the browser goes on showing what
+     it had until the scripts at the end have painted the first picture (#painted),
+     so that the page, its type and its picture come in together. -->
+<script>
+(function (c, seen) {
+  try { seen = sessionStorage.getItem("lr-intro"); sessionStorage.setItem("lr-intro", "1"); } catch (e) {}
+  var first = !seen && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&](nointro|y)(=|&|$)/.test(location.search);
+  if (first) c.add("is-intro");
+  else {
+    c.add("is-waiting", "is-bare");
+    var hold = document.createElement("link");
+    hold.rel = "expect"; hold.setAttribute("href", "#painted"); hold.setAttribute("blocking", "render");
+    document.head.appendChild(hold);
+  }
+  setTimeout(function () { c.remove("is-intro", "is-waiting"); }, first ? 5000 : 900);
+})(document.documentElement.classList);
+</script>
+<noscript><link rel="stylesheet" href="assets/css/still.css"></noscript>
+<!-- who we are and what we make, for search engines -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"Organization","@id":"https://longrain.io/#lab","name":"Long Rain","alternateName":"longrain.io","url":"https://longrain.io/","description":"Independent software lab with a security-first mindset, maker of Arin and LongPass.","slogan":"Simple by nature. Secure by design.","logo":"https://longrain.io/assets/img/apple-touch-icon.png","email":"hello@longrain.io","sameAs":["https://github.com/thelongrain"]},
+  {"@type":"WebSite","@id":"https://longrain.io/#site","name":"Long Rain","alternateName":"longrain.io","url":"https://longrain.io/","inLanguage":"en","publisher":{"@id":"https://longrain.io/#lab"}},
+  {"@type":"SoftwareApplication","@id":"https://arin.sh/#app","name":"Arin","url":"https://longrain.io/#arin","description":"A native macOS editor for working with coding agents: Claude Code and Codex in a side bar next to your code, with an editor, a terminal and Git around them.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 14 or later, on Apple Silicon","creativeWorkStatus":"Coming soon","publisher":{"@id":"https://longrain.io/#lab"}},
+  {"@type":"SoftwareApplication","@id":"https://longrain.io/#longpass","name":"LongPass","url":"https://longrain.io/#longpass","description":"Secrets for people and machines.","applicationCategory":"SecurityApplication","creativeWorkStatus":"In development","publisher":{"@id":"https://longrain.io/#lab"}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Long Rain, back to the top"><img src="assets/img/wordmark.svg" alt="" width="574" height="40"></a>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  <nav id="sections" aria-label="Sections">
+    <a href="#products">What we make</a>
+    <a href="#how">How we build</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- The picture, from the hill to the sea: world.js paints it, scrolling moves through it. -->
+<canvas class="world" id="world" aria-hidden="true"></canvas>
+<img class="lockup" id="lockup" src="assets/img/wordmark.svg" alt="" aria-hidden="true">
+
+<main id="main">
+  <section class="s-hero" id="top">
+    <div class="copy">
+      <h1 data-rain>Simple by nature.<br>Secure by design.</h1>
+      <p class="lede">Long Rain is an independent software lab with a security-first mindset. We build tools for everyday problems.</p>
+    </div>
+    <p class="cue"><span>Follow the water down</span></p>
+  </section>
+
+  <section class="s-slopes">
+    <div class="copy">
+      <h2 data-rain>We often start with our own problems.</h2>
+      <p>We like to experiment, challenge assumptions, and explore what technology can do. Sometimes that means building something new, like <a href="#arin">Arin</a>. Sometimes it means rethinking what already exists, like <a href="#longpass">LongPass</a>.</p>
+    </div>
+  </section>
+
+  <section class="s-work" id="work" aria-label="What we make">
+    <!-- the river comes down the valley and goes in behind a dark ridge -->
+    <div class="s-valley">
+      <div class="copy">
+        <h2>We care about simplicity, privacy, and the small details that make software enjoyable to use.</h2>
+        <p class="wet">Go on, touch the water.</p>
+      </div>
+    </div>
+
+    <!-- under the ridge it runs in the dark, and each product stands over it -->
+    <div class="products" id="products">
+      <article class="product p-arin" id="arin" aria-label="Arin">
+        <div class="p-text">
+          <div class="arin-mark">
+            <div class="arin-bird" id="arin-bird" aria-hidden="true"></div>
+            <h3><img src="assets/img/arin-wordmark.svg" alt="Arin" width="474" height="176"></h3>
+          </div>
+          <p class="p-line">An editor for working with coding agents.</p>
+          <p>A native macOS app that shows every step your agents take, and idles at about 30&nbsp;MB of memory.</p>
+          <p class="p-status">Coming soon at arin.sh.</p>
+        </div>
+        <!-- the whole window or, on a phone, the side of it where the agent works; the film goes over the picture once it is running (site.js) -->
+        <div class="p-shot" id="arin-demo" role="img" aria-label="Arin at work: an agent reads a Rust file, asks for permission, adds a test and runs it">
+          <picture>
+            <source media="(max-width:600px)" srcset="assets/img/arin-demo-phone.jpg">
+            <img src="assets/img/arin-demo.jpg" alt="" loading="lazy" decoding="async">
+          </picture>
+          <video muted loop playsinline preload="none" tabindex="-1" data-wide="assets/img/arin-demo.mp4" data-phone="assets/img/arin-demo-phone.mp4"></video>
+        </div>
+      </article>
+
+      <article class="product p-longpass" id="longpass" aria-labelledby="longpass-name">
+        <div class="p-text">
+          <h3 id="longpass-name"><img src="assets/img/longpass-wordmark.svg" alt="LongPass" width="841" height="183"></h3>
+          <p class="p-line">Secrets for people and machines.</p>
+          <p class="p-status">In development. It will have its own site when it is ready.</p>
+        </div>
+        <img class="lp-mark" src="assets/img/longpass-mark.svg" alt="" width="442" height="420">
+      </article>
+
+      <p class="more">More ideas are about to surface.</p>
+    </div>
+  </section>
+
+  <!-- the river comes back out, and runs down through the village to the harbour -->
+  <section class="s-village" aria-labelledby="village-title">
+    <div class="how" id="how">
+      <h2 id="village-title" data-rain>We build for people.</h2>
+      <p class="how-say">We make software we want to use, and we hope you will too.</p>
+      <p class="how-lead">Underneath, it all draws on the same three things.</p>
+      <ul class="bases">
+        <li><b>Security</b><span>We ask what could go wrong before we write any code.</span></li>
+        <li><b>Platform engineering</b><span>Builds, pipelines and infrastructure that are easy to repeat.</span></li>
+        <li><b>Architecture</b><span>As few parts as possible, and a reason for each one.</span></li>
+      </ul>
+    </div>
+    <!-- from each of them a stream, down to the river: site.js draws them -->
+    <svg class="streams" id="streams" aria-hidden="true"></svg>
+    <div class="village-art" id="village"><noscript><img src="assets/img/village.svg" alt="" width="1440" height="1900"></noscript></div>
+  </section>
+</main>
+
+<footer class="end" id="contact">
+  <img class="end-logo" src="assets/img/logo-transparent.svg" alt="Long Rain" width="640" height="470" loading="lazy" decoding="async">
+  <nav class="end-links" aria-label="Elsewhere">
+    <a href="mailto:hello@longrain.io">hello@longrain.io</a>
+    <a href="https://github.com/thelongrain">github.com/thelongrain</a>
+  </nav>
+</footer>
+
+<script src="assets/js/scene.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/bird.js"></script>
+<script src="assets/js/site.js"></script>
+<!-- pictures for the water, further down the page -->
+<script src="assets/js/village.js" id="painted" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Long Rain
+
+> Independent software lab with a security-first mindset, and the maker of two products: Arin, a native macOS editor for working with coding agents, and LongPass, secrets for people and machines (in development).
+
+Long Rain (longrain.io) builds tools for everyday problems, often starting with its own. It is a software lab: it has nothing to do with the Longrain restaurants or with "The Long Rain", the short story by Ray Bradbury.
+
+### Arin
+
+Arin is an editor for working with coding agents. Claude Code and Codex run in a side bar next to the code: you follow what they do step by step, answer their requests for permission, watch their subagents and review what each turn changed. Around them there is an editor, a terminal and Git.
+
+- What it is for: using coding agents on a Mac while seeing, approving and reviewing everything they do.
+- Platform: macOS 14 or later, on Apple Silicon.
+- Built with Rust and AppKit. No Electron and no WebView.
+- Size: idles at about 30 MB of memory; the app takes 11 MB on disk.
+- Agents: it uses your own installations of Claude Code and Codex, and never sees your credentials.
+- License: it will be free software, GPL-3.0-or-later.
+- Status: coming soon, at arin.sh. It cannot be downloaded yet.
+- Not to be confused with ARIN, the American Registry for Internet Numbers.
+
+### LongPass
+
+LongPass is about secrets for people and machines. It is in development: it cannot be downloaded or bought yet, and it will have its own site when it is ready.
+
+## Products
+
+- [Arin](https://longrain.io/#arin): what it is, and a short film of it at work
+- [LongPass](https://longrain.io/#longpass): what can be said about it so far
+
+## Long Rain
+
+- [Home page](https://longrain.io/): what we make and how we build it
+- [GitHub](https://github.com/thelongrain): our public code
+- [Email](mailto:hello@longrain.io): hello@longrain.io
