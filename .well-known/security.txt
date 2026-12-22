@@ -1,5 +1,5 @@
 # Found a security problem in this site or in something we make? Please write to us.
-Contact: mailto:hello@longrain.io
+Contact: mailto:security@longrain.io
 Expires: 2027-12-01T00:00:00Z
 Preferred-Languages: en, es
 Canonical: https://longrain.io/.well-known/security.txt
