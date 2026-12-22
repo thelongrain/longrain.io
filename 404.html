@@ -17,7 +17,12 @@ body{margin:0;min-height:100vh;min-height:100svh;position:relative;font:400 1.06
 .scene{position:absolute;inset:0;overflow:hidden}
 .hill,.rain{position:absolute;inset:0;width:100%;height:100%;display:block}
 header,main{position:relative}
-header{padding-top:26px}
+header{padding-top:26px;display:flex;justify-content:space-between;align-items:flex-start}
+.hush{width:44px;height:44px;margin:-16px -15px 0 0;padding:15px;border:0;background:none;color:inherit;line-height:0;cursor:pointer}
+.hush svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hush .off,.is-paused .on{display:none}
+.is-paused .off{display:inline}
+@media (prefers-reduced-motion:reduce){.hush{display:none}}
 .brand{display:inline-block;padding:14px 0;margin:-14px 0;line-height:0}
 .brand svg{height:12px;width:auto}
 main{padding-top:clamp(56px,11vh,130px)}
@@ -43,7 +48,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 </svg>
 <canvas class="rain" id="rain"></canvas>
 </div>
-<header><a class="brand" href="/" aria-label="Long Rain, front page"><svg viewBox="0 0 574 40" aria-hidden="true"><g fill="currentColor" color="#e6ebee"><path d="M0 0h6v34h25v6H0z"/><ellipse cx="86" cy="20" rx="20" ry="17.5" fill="none" stroke="currentColor" stroke-width="6"/><path d="M147 40V0h6.6l25.4 30.6V0h6v40h-6.6L153 9.4V40z"/><path d="M256.9 9.1A17.5 17 0 1 0 261 23H245" fill="none" stroke="currentColor" stroke-width="6"/><path d="M343 0h6v40h-6z"/><path d="M346 3h18a10 10 0 0 1 0 20h-18" fill="none" stroke="currentColor" stroke-width="6"/><path d="M359.5 24h7.4L379 40h-7.4z"/><path fill-rule="evenodd" d="M412 40L429.3 0h6.4L453 40h-6.6l-4.1-9.7h-19.6L418.6 40zM425.1 25h14.8L432.5 7.9z"/><path d="M489 0h6v40h-6z"/><path d="M536 40V0h6.6l25.4 30.6V0h6v40h-6.6L542 9.4V40z"/></g></svg></a></header>
+<header><a class="brand" href="/" aria-label="Long Rain, front page"><svg viewBox="0 0 574 40" aria-hidden="true"><g fill="currentColor" color="#e6ebee"><path d="M0 0h6v34h25v6H0z"/><ellipse cx="86" cy="20" rx="20" ry="17.5" fill="none" stroke="currentColor" stroke-width="6"/><path d="M147 40V0h6.6l25.4 30.6V0h6v40h-6.6L153 9.4V40z"/><path d="M256.9 9.1A17.5 17 0 1 0 261 23H245" fill="none" stroke="currentColor" stroke-width="6"/><path d="M343 0h6v40h-6z"/><path d="M346 3h18a10 10 0 0 1 0 20h-18" fill="none" stroke="currentColor" stroke-width="6"/><path d="M359.5 24h7.4L379 40h-7.4z"/><path fill-rule="evenodd" d="M412 40L429.3 0h6.4L453 40h-6.6l-4.1-9.7h-19.6L418.6 40zM425.1 25h14.8L432.5 7.9z"/><path d="M489 0h6v40h-6z"/><path d="M536 40V0h6.6l25.4 30.6V0h6v40h-6.6L542 9.4V40z"/></g></svg></a><button class="hush" id="hush" type="button" aria-label="Pause the rain" title="Pause the rain" hidden><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path class="on" d="M4.25 1.5v11M9.75 1.5v11"/><path class="off" d="M3.4 1.7v10.6L12.2 7z"/></svg></button></header>
 <main>
   <h1>Nothing here <br>but rain.</h1>
   <p>There is no page at this address. Try the <a href="/">front page</a>, or go straight to <a href="/#products">what we make</a>.</p>
@@ -51,7 +56,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 <script>
 (function () {
   "use strict";
-  var c = document.getElementById("rain"), g = c.getContext("2d"), w, h, drops = [], last = 0;
+  var c = document.getElementById("rain"), g = c.getContext("2d"), w, h, drops = [], last = 0, paused = false, hush = document.getElementById("hush");
   var still = matchMedia("(prefers-reduced-motion: reduce)");
   function size() {
     var k = Math.min(2, window.devicePixelRatio || 1);
@@ -76,9 +81,15 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
     });
   }
   function run(t) {
-    if (!still.matches) { paint(Math.min(0.05, (t - last) / 1000)); last = t; }
+    if (!still.matches && !paused) { paint(Math.min(0.05, (t - last) / 1000)); last = t; }
     requestAnimationFrame(run);
   }
+  hush.hidden = false;
+  hush.onclick = function () {
+    paused = hush.classList.toggle("is-paused");
+    hush.title = paused ? "Let it rain" : "Pause the rain";
+    hush.setAttribute("aria-label", hush.title);
+  };
   addEventListener("resize", size);
   size();
   requestAnimationFrame(run);

@@ -21,6 +21,9 @@
   function smooth(t) { return t * t * (3 - 2 * t); }
   function inOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
+  // the button in the frame stops everything that moves by itself; scrolling still moves the page
+  var paused = false, held = 0;
+
   var W = null, flat = null;
   // the same landscape without weather, and the village as the drawing it is
   function goFlat() {
@@ -83,6 +86,7 @@
   film.addEventListener("loadedmetadata", function () { film.currentTime = phone.matches ? 8 : 12; });
   film.addEventListener("timeupdate", function () { if (!film.seeking && !film.paused) demo.classList.add("live"); });
   function roll() {
+    if (paused) return;
     var src = film.getAttribute(phone.matches ? "data-phone" : "data-wide");
     if (film.getAttribute("src") !== src) film.src = src;
     var p = film.play();
@@ -107,6 +111,19 @@
       }, { threshold: 0.35 }).observe(demo);
       phone.addEventListener("change", function () { demo.classList.remove("live"); if (watched) roll(); });
     }
+  }
+
+  var hush = $(".hush");
+  if (!still) {
+    root.classList.add("moves");
+    hush.addEventListener("click", function () {
+      paused = !paused;
+      root.classList.toggle("is-paused", paused);
+      hush.title = paused ? "Play the animation" : "Pause the animation";
+      hush.setAttribute("aria-label", hush.title);
+      if (paused) film.pause(); else if (watched) roll();
+      pointer = null; dirty = true;
+    });
   }
 
   /* --- on a phone the sections are behind a button --- */
@@ -343,7 +360,7 @@
   var wind = -0.21, blow = 0, fall = 0, up = still ? 1 : 0, sySeen = sy, lean = { x: 0, y: 0, tx: 0, ty: 0 }, rnd = LR.rng(8);
   var pointer = null;
   function state(now, dt) {
-    var t = still ? 40 : now / 1000, s = { t: t, now: now, dt: dt, still: still, sy: sy, scrolled: sy - sySeen, cam: cam, up: up, gust: still ? 0 : Math.min(2.2, Math.abs(gust) / 2600), wind: wind, fall: fall, edges: edges, thin: budget < 3e6 ? 0.6 : 1 };
+    var t = still ? 40 : now / 1000, s = { t: t, now: now, dt: dt, still: still, sy: sy, scrolled: sy - sySeen, cam: cam, up: up, gust: still || paused ? 0 : Math.min(2.2, Math.abs(gust) / 2600), wind: wind, fall: fall, edges: edges, thin: budget < 3e6 ? 0.6 : 1 };
     sySeen = sy;
     var crest = cam.ay + (S.CREST - cam.y) * cam.s;
     s.land = crest + 340 * cam.s > 0;
@@ -360,7 +377,7 @@
       // the windows light up one by one as we come down
       s.village = { x0: M.artX, top: top, k: M.artK, dusk: still ? 1 : clamp((vh * 0.92 - top) / (vh * 0.95)) };
       if (!still && W) for (var i = 0, n = Math.min(14, dt * 60 * (vw * vh) / 170000); i < n; i++) if (rnd() < n - i) W.drop(rnd() * vw, rnd() * vh, 3 + rnd() * 2, -0.16 - rnd() * 0.5);
-    } else if (s.land && !still && W && cam.y > 1700) { for (var j = 0; j < 2; j++) W.drop(rnd() * vw, rnd() * vh, 3, -0.2 - rnd() * 0.3); }
+    } else if (s.land && !still && !paused && W && cam.y > 1700) { for (var j = 0; j < 2; j++) W.drop(rnd() * vw, rnd() * vh, 3, -0.2 - rnd() * 0.3); }
     return s;
   }
 
@@ -428,20 +445,21 @@
     requestAnimationFrame(frame);
     if (!ready) { ready = prepared(); last = now; if (!ready) return; }
     if (!intro.on && !open && loaded) { open = true; next(); }
-    var raw = Math.max(0, now - last) / 1000 || 0.016, dt = Math.min(0.05, raw);
-    last = now;
+    var raw = Math.max(0, now - last) / 1000 || 0.016, dt = Math.min(0.05, raw), air = paused ? 0 : dt; // air: the time of what moves by itself
+    if (paused) held += now - last;
+    last = now; now -= held;
     var target = window.scrollY, before = sy;
     // A jump (a link, Home or End, a restored position) is a cut, not a flight;
     // and past the valley the picture must not lag behind the page.
     sy = still || Math.abs(target - sy) > vh * 1.5 || (target >= down && sy >= down) ? target : sy + (target - sy) * (1 - Math.exp(-dt * 10));
     if (Math.abs(target - sy) < 0.3) sy = target;
     gust += ((sy - before) / dt - gust) * Math.min(1, dt * 7);
-    var k = Math.min(1, dt * 3.5);
+    var k = Math.min(1, air * 3.5);
     lean.x += (lean.tx - lean.x) * k; lean.y += (lean.ty - lean.y) * k;
-    blow *= Math.exp(-dt * 0.9);
-    wind += (-0.21 + blow + 0.035 * Math.sin(now / 5300) - wind) * Math.min(1, dt * 2.2);
+    blow *= Math.exp(-air * 0.9);
+    wind += (-0.21 + blow + 0.035 * Math.sin(now / 5300) - wind) * Math.min(1, air * 2.2);
     if (still) wind = -0.21;
-    fall += dt;
+    fall += air;
     if (still) fall = 40;
 
     if (intro.on) return runIntro(now, dt);
@@ -451,18 +469,19 @@
       duck();
       if (Math.abs(sy - edgesAt) > 1 || dirty) { edgesAt = sy; readEdges(); markNav(); }
       nav.classList.toggle("over", sy > down + vh * 0.2);
+      nav.classList.toggle("hazy", sy > vh * 0.45);
       cue.classList.toggle("gone", sy > vh * 0.05); // whoever is already going down needs no telling
     }
     camAt(sy);
-    var s = state(now, dt);
-    // everything here moves by itself, except with reduced motion, where only the reader does
-    if (still || !W) { if (moving || dirty || (W && W.fresh)) { if (W) W.draw(s); else paintFlat(s); } }
+    var s = state(now, air);
+    // everything here moves by itself, except with reduced motion or on pause, where only the reader does
+    if (still || paused || !W) { if (moving || dirty || (W && W.fresh)) { if (W) W.draw(s); else paintFlat(s); } }
     else if (s.up) W.draw(s);
     if (root.classList.contains("is-bare") && !appeared) { appeared = true; appear(); }
     dirty = false;
     // a machine that cannot keep up gets a lighter picture
     if (job) run = slow = 0; // not while it is busy with something else
-    else if (!still && W && raw < 0.5 && document.visibilityState === "visible") {
+    else if (!still && !paused && W && raw < 0.5 && document.visibilityState === "visible") {
       slow += raw;
       if (++run === 80) { if (slow / run > 0.037 && budget > 1.2e6) { budget *= 0.6; measure(true); } run = slow = 0; }
     }
@@ -476,6 +495,7 @@
   if (!still) {
     // a hand through the air blows the rain about; a hand through the water moves it
     window.addEventListener("pointermove", function (e) {
+      if (paused) return;
       var now = e.timeStamp, x = e.clientX, y = e.clientY;
       if (e.pointerType === "mouse") { lean.tx = x / vw - 0.5; lean.ty = y / vh - 0.5; }
       if (pointer && now - pointer.t < 120) {
@@ -485,7 +505,7 @@
       }
       pointer = { x: x, y: y, t: now };
     }, { passive: true });
-    window.addEventListener("pointerdown", function (e) { if (W) W.drop(e.clientX, e.clientY, 9, -1.6); }, { passive: true });
+    window.addEventListener("pointerdown", function (e) { if (W && !paused) W.drop(e.clientX, e.clientY, 9, -1.6); }, { passive: true });
     root.addEventListener("pointerleave", function () { lean.tx = lean.ty = 0; pointer = null; });
   }
 

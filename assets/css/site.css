@@ -38,6 +38,8 @@ a{color:inherit}
 /* --- the frame around the picture --- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:26px var(--gutter);transition:opacity .5s ease}
 .nav::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(rgba(4,14,29,.985) 56%,rgba(4,14,29,.8) 70%,rgba(4,14,29,.3) 87%,rgba(4,14,29,0));opacity:0;transition:opacity .4s ease;pointer-events:none}
+/* over the mist the words need a little night behind them (4.5 to 1) */
+.nav.hazy::before{opacity:.45}
 .nav.over::before{opacity:1}
 .brand{display:block;line-height:0;padding:14px 0;margin:-14px 0}
 /* whole pixels: Safari rounds the height down and shrinks the drawing to fit it */
@@ -46,12 +48,21 @@ a{color:inherit}
 .nav nav a{white-space:nowrap;text-shadow:0 0 14px rgba(4,14,29,.7),0 1px 2px rgba(4,14,29,.5);text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s ease}
 .nav nav a:hover,.nav nav a:focus-visible,.nav nav a[aria-current]{background-size:100% 1px}
 
-.menu{display:none}
+.menu,.hush{display:none}
+
+/* it stops the weather and the film; site.js shows it where something moves */
+.moves .hush{display:block;width:44px;height:44px;margin:-10px -15px -10px clamp(3px,1.6vw,25px);padding:15px;border:0;background:none;color:inherit;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.moves .nav nav{margin-left:auto}
+.hush svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(4,14,29,.8))}
+.hush .off,.is-paused .hush .on{display:none}
+.is-paused .hush .off{display:inline}
+.is-paused .cue::before,.is-paused .streams .flow,.is-paused .arin-bird .bob{animation-play-state:paused}
+.is-paused .wet{visibility:hidden} /* it does not answer while it is stopped */
 
 /* fingers get more than the letters */
 @media (pointer:coarse){
-  .nav nav a,.end-links a{position:relative}
-  .nav nav a::after,.end-links a::after{content:"";position:absolute;inset:-9px -6px}
+  .nav nav a,.end-links a,.end-small a{position:relative}
+  .nav nav a::after,.end-links a::after,.end-small a::after{content:"";position:absolute;inset:-9px -6px}
 }
 
 /* --- words --- */
@@ -193,6 +204,9 @@ h2{font-size:clamp(2.1rem,4.1vw,4rem);line-height:1.06}
 .end{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-6vw;padding:0 var(--gutter) 96px}
 .end-logo{width:min(560px,72vw);height:auto}
 .end-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 44px;margin-top:40px;font-size:1.1875rem}
+.end-small{margin-top:34px;color:#c9d6db;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.end-small a{text-underline-offset:.24em;text-decoration-thickness:1px;text-decoration-color:rgba(238,243,244,.5)}
+.end-small a:hover{text-decoration-color:currentColor}
 
 /* --- the entrance: nothing, then rain, then the logo, then the place --- */
 .is-intro .nav,.is-intro .s-hero .copy,.is-intro .cue{opacity:0}
@@ -242,7 +256,8 @@ h2{font-size:clamp(2.1rem,4.1vw,4rem);line-height:1.06}
   /* the sections open from a button: the words make room for them, and the weather stays (site.js) */
   .brand img{height:10px}
   .nav{flex-wrap:wrap;gap:12px 24px} /* without scripts there is no button, and they go under the logo */
-  .has-menu .menu{display:block;width:44px;height:44px;margin:-4px -10px -4px 0;padding:21px 10px;border:0;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+  .moves .hush{order:1;margin:-4px 0 -4px auto}
+  .has-menu .menu{order:2;display:block;width:44px;height:44px;margin:-4px -10px -4px 0;padding:21px 10px;border:0;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
   .menu span,.menu span::before,.menu span::after{display:block;position:relative;height:1.5px;background:currentColor;transition:transform .3s ease,background-color .3s ease}
   .menu span::before,.menu span::after{content:"";position:absolute;inset:0;transform:translateY(-7px)}
   .menu span::after{transform:translateY(7px)}

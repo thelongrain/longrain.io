@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Rain, the software lab behind Arin and LongPass</title>
-<meta name="description" content="We make Arin, a native macOS editor for working with coding agents, and LongPass, secrets for people and machines. Independent and security-first.">
+<meta name="description" content="We make Arin, a native editor for working with coding agents, and LongPass, secrets for people and machines. Independent and security-first.">
 <meta name="theme-color" content="#040e1d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -23,13 +23,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/type.css">
 <link rel="stylesheet" href="assets/css/site.css">
-<!-- The first visit has an entrance. After that, the browser goes on showing what
-     it had until the scripts at the end have painted the first picture (#painted),
-     so that the page, its type and its picture come in together. -->
+<!-- Whoever arrives gets an entrance; not who reloads, comes back or was already
+     here, and nothing is stored to know it. Without the entrance, the browser goes
+     on showing what it had until the scripts at the end have painted the first
+     picture (#painted), so that the page, its type and its picture come in together. -->
 <script>
-(function (c, seen) {
-  try { seen = sessionStorage.getItem("lr-intro"); sessionStorage.setItem("lr-intro", "1"); } catch (e) {}
-  var first = !seen && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&](nointro|y)(=|&|$)/.test(location.search);
+(function (c) {
+  var how = performance.getEntriesByType("navigation")[0];
+  var first = how && how.type === "navigate" && document.referrer.indexOf(location.origin + "/") !== 0 && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&](nointro|y)(=|&|$)/.test(location.search);
   if (first) c.add("is-intro");
   else {
     c.add("is-waiting", "is-bare");
@@ -46,7 +47,7 @@
 {"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":"https://longrain.io/#lab","name":"Long Rain","alternateName":"longrain.io","url":"https://longrain.io/","description":"Independent software lab with a security-first mindset, maker of Arin and LongPass.","slogan":"Simple by nature. Secure by design.","logo":"https://longrain.io/assets/img/apple-touch-icon.png","email":"hello@longrain.io","sameAs":["https://github.com/thelongrain"]},
   {"@type":"WebSite","@id":"https://longrain.io/#site","name":"Long Rain","alternateName":"longrain.io","url":"https://longrain.io/","inLanguage":"en","publisher":{"@id":"https://longrain.io/#lab"}},
-  {"@type":"SoftwareApplication","@id":"https://arin.sh/#app","name":"Arin","url":"https://longrain.io/#arin","description":"A native macOS editor for working with coding agents: Claude Code and Codex in a side bar next to your code, with an editor, a terminal and Git around them.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 14 or later, on Apple Silicon","creativeWorkStatus":"Coming soon","publisher":{"@id":"https://longrain.io/#lab"}},
+  {"@type":"SoftwareApplication","@id":"https://arin.sh/#app","name":"Arin","url":"https://longrain.io/#arin","description":"A native editor for working with coding agents: Claude Code and Codex in a side bar next to your code, with an editor, a terminal and Git around them.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 14 or later, on Apple Silicon","creativeWorkStatus":"Coming soon","publisher":{"@id":"https://longrain.io/#lab"}},
   {"@type":"SoftwareApplication","@id":"https://longrain.io/#longpass","name":"LongPass","url":"https://longrain.io/#longpass","description":"Secrets for people and machines.","applicationCategory":"SecurityApplication","creativeWorkStatus":"In development","publisher":{"@id":"https://longrain.io/#lab"}}
 ]}
 </script>
@@ -62,6 +63,7 @@
     <a href="#how">How we build</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="hush" type="button" aria-label="Pause the animation" title="Pause the animation"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path class="on" d="M4.25 1.5v11M9.75 1.5v11"/><path class="off" d="M3.4 1.7v10.6L12.2 7z"/></svg></button>
 </header>
 
 <!-- The picture, from the hill to the sea: world.js paints it, scrolling moves through it. -->
@@ -102,7 +104,7 @@
             <h3><img src="assets/img/arin-wordmark.svg" alt="Arin" width="474" height="176"></h3>
           </div>
           <p class="p-line">An editor for working with coding agents.</p>
-          <p>A native macOS app that shows every step your agents take, and idles at about 30&nbsp;MB of memory.</p>
+          <p>A native app that shows every step your agents take. On macOS first, with other platforms on the way.</p>
           <p class="p-status">Coming soon at arin.sh.</p>
         </div>
         <!-- the whole window or, on a phone, the side of it where the agent works; the film goes over the picture once it is running (site.js) -->
@@ -152,6 +154,7 @@
     <a href="mailto:hello@longrain.io">hello@longrain.io</a>
     <a href="https://github.com/thelongrain">github.com/thelongrain</a>
   </nav>
+  <p class="end-small">© 2026 Long Rain LLC <a href="legal.html">Legal and privacy</a></p>
 </footer>
 
 <script src="assets/js/scene.js"></script>

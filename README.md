@@ -15,6 +15,7 @@ assets/css/site.css      the layout
 assets/css/type.css      Figtree, packed from assets/fonts
 assets/css/still.css     what changes without JavaScript
 404.html                 what any other address shows
+legal.html               who we are in law, and privacy
 robots.txt, sitemap.xml  for search engines
 llms.txt                 who we are and what we make, for AI assistants
 .well-known/security.txt  how to report a security problem
@@ -33,6 +34,9 @@ frames per second, `?y=1200` starts there.
 
 The facts about each product are in three places: on the page, in the JSON-LD
 in its head, and in `llms.txt`. Change them together.
+
+`legal.html` says that the site stores nothing in the browser and loads nothing
+from elsewhere. If that changes, change the page first.
 
 `security.txt` has an expiry date, as its standard asks (RFC 9116). Renew it
 before December 2027.
