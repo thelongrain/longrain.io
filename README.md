@@ -17,6 +17,7 @@ assets/css/still.css     what changes without JavaScript
 404.html                 what any other address shows
 robots.txt, sitemap.xml  for search engines
 llms.txt                 who we are and what we make, for AI assistants
+.well-known/security.txt  how to report a security problem
 CNAME, .nojekyll         for GitHub Pages
 ```
 
@@ -32,6 +33,9 @@ frames per second, `?y=1200` starts there.
 
 The facts about each product are in three places: on the page, in the JSON-LD
 in its head, and in `llms.txt`. Change them together.
+
+`security.txt` has an expiry date, as its standard asks (RFC 9116). Renew it
+before December 2027.
 
 The typeface is [Figtree](https://github.com/erikdkennedy/figtree), under the
 SIL Open Font License (`assets/fonts/OFL-Figtree.txt`).
