@@ -109,13 +109,14 @@ h2{font-size:clamp(2.1rem,4.1vw,4rem);line-height:1.06}
   font:400 1.0625rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink)
 }
 .arin-mark{--m:112px;width:var(--m);margin-bottom:26px}
-.arin-mark h3{margin:-.5% 0 0 15.5%;width:62.4%;line-height:0}
+.arin-mark h3{margin:4% 0 0 15.5%;width:62.4%;line-height:0}
 .arin-mark h3 img{width:100%;height:auto}
 .p-line{font-weight:600;font-size:clamp(1.55rem,2.2vw,2.05rem);line-height:1.18;letter-spacing:-.015em;text-wrap:balance}
 .p-arin .p-line{margin-bottom:.6em}
 .p-arin p{color:var(--mute);text-wrap:pretty}
 .p-arin .p-line{color:var(--ink)}
 .p-arin .p-status{color:var(--c2)}
+.p-status a{text-underline-offset:.24em;text-decoration-thickness:1px}
 .arin-btn{display:inline-block;margin-top:26px;padding:.75em 1.6em;border-radius:12px;font-weight:600;text-decoration:none;background:linear-gradient(90deg,var(--c1),var(--c2));color:var(--on-c);box-shadow:0 0 30px rgba(25,211,230,.3);transition:transform .2s ease,box-shadow .2s ease}
 .arin-btn:hover{transform:translateY(-1px);box-shadow:0 0 40px rgba(25,211,230,.45)}
 .p-arin :focus-visible{outline-color:var(--c1)}
