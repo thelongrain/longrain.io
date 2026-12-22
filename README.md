@@ -15,6 +15,7 @@ assets/js/page.js        the phone menu of legal.html
 assets/css/site.css      the layout
 assets/css/type.css      Figtree, packed from assets/fonts
 assets/css/still.css     what changes without JavaScript
+favicon.svg, favicon.ico  the icon, and the same for what does not read SVG
 404.html                 what any other address shows
 legal.html               who we are in law, and privacy
 robots.txt, sitemap.xml  for search engines
