@@ -171,14 +171,15 @@ h2{font-size:clamp(2.1rem,4.1vw,4rem);line-height:1.06}
   74%{transform:translate(.7px,-1.4px) rotate(.7deg)}
 }
 
-/* LongPass: its mark (a pangolin curled round a keyhole) and its name, lit like the drawing they come from */
-.p-longpass{grid-template-columns:minmax(0,1fr) auto}
-.p-longpass img{display:block;height:auto;filter:drop-shadow(0 0 6px rgba(246,150,70,.4)) drop-shadow(0 0 44px rgba(240,120,40,.26))}
-.lp-mark{width:min(34vw,calc(var(--screen)*.48));margin-right:clamp(0px,5vw,90px)}
-.p-longpass h3{line-height:0;width:clamp(240px,29vw,440px)}
-.p-longpass h3 img{width:100%}
-.p-longpass .p-line{font-weight:300;font-size:clamp(1.5rem,2.5vw,2.3rem);letter-spacing:-.005em;margin-top:1.1em;color:#eaf0f2}
-.p-status{font-size:clamp(1.0625rem,1.3vw,1.1875rem);color:#d9ab6c;margin-top:.7em;text-wrap:balance}
+/* Rainwolf: its mark (a wolf howling out of a shield, in brush strokes) and its name, with a little of the rain's light */
+.p-rainwolf{grid-template-columns:minmax(0,1fr) auto}
+.p-rainwolf img{display:block;height:auto}
+.rw-mark{filter:drop-shadow(0 0 5px rgba(110,166,189,.3)) drop-shadow(0 0 46px rgba(110,166,189,.2))}
+.rw-mark{width:min(30vw,calc(var(--screen)*.44));margin-right:clamp(0px,6vw,110px)}
+.p-rainwolf h3{line-height:0;width:clamp(250px,33vw,500px)}
+.p-rainwolf h3 img{width:100%}
+.p-rainwolf .p-line{font-weight:300;font-size:clamp(1.5rem,2.5vw,2.3rem);letter-spacing:-.005em;margin-top:1.1em;color:#eaf0f2}
+.p-status{font-size:clamp(1.0625rem,1.3vw,1.1875rem);color:#8db8c9;margin-top:.7em;text-wrap:balance}
 
 .more{font-weight:300;font-size:clamp(1.25rem,1.6vw,1.5rem);line-height:1.2;color:#a9bcc6;max-width:94rem;margin:0 auto;padding:0 0 calc(var(--screen)*.2)}
 
@@ -241,9 +242,9 @@ h2{font-size:clamp(2.1rem,4.1vw,4rem);line-height:1.06}
   .arin-mark{--m:84px;margin-bottom:16px}
   .p-line{font-size:1.45rem}
   .arin-btn{margin-top:18px}
-  .p-longpass{grid-template-columns:1fr;row-gap:6vh}
-  .lp-mark{width:min(62vw,calc(var(--screen)*.32));justify-self:center;margin:0}
-  .p-longpass h3{width:min(260px,68vw)}
+  .p-rainwolf{grid-template-columns:1fr;row-gap:6vh}
+  .rw-mark{width:min(56vw,calc(var(--screen)*.3));justify-self:center;margin:0}
+  .p-rainwolf h3{width:min(280px,72vw)}
   /* the village keeps its middle, around the river, at a size where the houses still read (site.js: 206vw) */
   .village-art{aspect-ratio:auto;height:271.8vw;overflow:hidden;margin-top:0}
   .flat .village-art img{width:206vw;max-width:none;margin-left:-50vw}

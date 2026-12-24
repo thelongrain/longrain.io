@@ -1,6 +1,6 @@
 # Long Rain
 
-> Independent software lab with a security-first mindset, and the maker of two products: Arin, a native editor for working with coding agents, and LongPass, secrets for people and machines (in development).
+> Independent software lab with a security-first mindset, and the maker of two products: Arin, a native editor for working with coding agents, and Rainwolf, secrets for people and machines (in development).
 
 Long Rain (longrain.io) builds tools for everyday problems, often starting with its own. It is a software lab: it has nothing to do with the Longrain restaurants or with "The Long Rain", the short story by Ray Bradbury.
 
@@ -16,14 +16,14 @@ Arin is an editor for working with coding agents. Claude Code and Codex run in a
 - Status: coming soon. It cannot be downloaded yet. Its site: https://arin.sh/
 - Not to be confused with ARIN, the American Registry for Internet Numbers.
 
-### LongPass
+### Rainwolf
 
-LongPass is about secrets for people and machines. It is in development: it cannot be downloaded or bought yet, and it will have its own site when it is ready.
+Rainwolf is about secrets for people and machines. It is in development: it cannot be downloaded or bought yet, and it will have its own site when it is ready.
 
 ## Products
 
 - [Arin](https://arin.sh/): what it does, with a film of it at work
-- [LongPass](https://longrain.io/#longpass): what can be said about it so far
+- [Rainwolf](https://longrain.io/#rainwolf): what can be said about it so far
 
 ## Long Rain
 
